@@ -4,4 +4,5 @@ detail: "Styling"
 proof: ""
 lines:
   - "frontend"
+group: "Frontend"
 order: 80

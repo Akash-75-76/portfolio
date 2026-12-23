@@ -38,6 +38,7 @@ export default config({
       schema: {
         name: fields.text({ label: 'Name', validation: { isRequired: true } }),
         boardLine: fields.text({ label: 'Small line on the station board' }),
+        boardWords: fields.array(fields.text({ label: 'Text (16 letters at most)', validation: { length: { max: 16 } } }), { label: 'Flip board on the station sign', itemLabel: (p) => p.value }),
         headline: fields.text({ label: 'Headline', description: 'The first sentence a recruiter reads.' }),
         intro: paragraph('Introduction'),
         availability: fields.text({ label: 'Availability', description: 'Leave empty to hide once you have a job.' }),
@@ -110,13 +111,16 @@ export default config({
           }),
           { label: 'Education', itemLabel: (p) => p.fields.course.value },
         ),
+        papersTitle: fields.text({ label: 'Certificates section title' }),
         certificates: fields.array(
           fields.object({
-            name: fields.text({ label: 'Certificate' }),
-            detail: fields.text({ label: 'Issuer and validity' }),
+            name: fields.text({ label: 'Name' }),
+            detail: fields.text({ label: 'Who gave it, and when' }),
+            image: fields.image({ label: 'Picture of it', description: 'Shown on the page. Leave empty to show only the name.', directory: 'public/images/about', publicPath: '/images/about/' }),
+            file: fields.file({ label: 'PDF', directory: 'public/files', publicPath: '/files/' }),
             url: fields.url({ label: 'Verification link' }),
           }),
-          { label: 'Certificates', itemLabel: (p) => p.fields.name.value },
+          { label: 'Certificates and letters', itemLabel: (p) => p.fields.name.value },
         ),
         stickers: fields.array(
           fields.object({
@@ -161,6 +165,17 @@ export default config({
         stack: stackField,
         cover: fields.image({ label: 'Main screenshot', directory: 'public/images/projects', publicPath: '/images/projects/' }),
         coverAlt: fields.text({ label: 'Describe the screenshot' }),
+        picture: fields.select({
+          label: 'Moving picture',
+          description: 'Used when there is no screenshot.',
+          options: [
+            { label: 'None (show the steps)', value: 'none' },
+            { label: 'Release going to a server', value: 'release' },
+            { label: 'Commits going to storage', value: 'commits' },
+            { label: 'Chat between two phones', value: 'chat' },
+          ],
+          defaultValue: 'none',
+        }),
         routeTitle: fields.text({ label: 'Diagram title' }),
         route: fields.array(fields.object({ label: fields.text({ label: 'Step' }), detail: fields.text({ label: 'What happens' }) }), {
           label: 'Diagram: how it works, step by step',
@@ -207,7 +222,7 @@ export default config({
       },
     }),
     skills: collection({
-      label: 'Skills (metro map)',
+      label: 'Skills (map and toolbox)',
       path: 'content/skills/*',
       slugField: 'name',
       format: 'yaml',
@@ -217,8 +232,14 @@ export default config({
         icon: fields.image({ label: 'Logo (SVG or PNG)', directory: 'public/images/skills', publicPath: '/images/skills/' }),
         detail: fields.text({ label: 'What exactly', description: 'For example "EC2, Lambda, S3"' }),
         proof: paragraph('Where you have used it'),
-        lines: fields.multiRelationship({ label: 'Lines on the map', description: 'Two lines make it an interchange station. None hides it from the map.', collection: 'lines' }),
-        order: fields.integer({ label: 'Position along the line', defaultValue: 50 }),
+        lines: fields.multiRelationship({ label: 'Lines on the map', description: 'Two lines make it an interchange station. None puts it in the toolbox.', collection: 'lines' }),
+        group: fields.select({
+          label: 'Toolbox group',
+          description: 'For skills that are not on the map.',
+          options: ['Languages', 'Frontend', 'Backend', 'Databases', 'AI', 'Tools'].map((g) => ({ label: g, value: g })),
+          defaultValue: 'Tools',
+        }),
+        order: fields.integer({ label: 'Position', defaultValue: 50 }),
       },
     }),
     lines: collection({

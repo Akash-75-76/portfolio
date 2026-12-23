@@ -12,6 +12,7 @@ stack:
   - "typescript"
   - "prisma"
 coverAlt: ""
+picture: "none"
 routeTitle: ""
 route: []
 problem: ""

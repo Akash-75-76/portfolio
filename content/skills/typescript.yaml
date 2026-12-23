@@ -4,4 +4,5 @@ detail: "Typed JavaScript"
 proof: "The Frick, DevForge, CodeArena, AIChat and this website."
 lines:
   - "frontend"
+group: "Frontend"
 order: 60

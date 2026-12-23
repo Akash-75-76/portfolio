@@ -4,4 +4,5 @@ detail: "CI/CD pipelines"
 proof: "I built and fixed the CI/CD pipelines at PropMv with it: test, build, deploy, health check and rollback. It also deploys CodeHub to EC2."
 lines:
   - "devops-and-cloud"
+group: "Tools"
 order: 20

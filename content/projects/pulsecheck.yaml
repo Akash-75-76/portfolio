@@ -16,6 +16,7 @@ stack:
   - "jwt-and-oauth"
 cover: "/images/projects/pulsecheck/cover.webp"
 coverAlt: "PulseCheck dashboard with three monitors: one paused, one up and one down"
+picture: "none"
 routeTitle: "From a check to an incident"
 route:
   - label: "Every 15 seconds"

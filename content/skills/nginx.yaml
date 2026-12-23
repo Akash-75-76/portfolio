@@ -4,4 +4,5 @@ detail: "Web server and reverse proxy"
 proof: "Safe Nginx configuration for production releases at PropMv."
 lines:
   - "devops-and-cloud"
+group: "Tools"
 order: 40

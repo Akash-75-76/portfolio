@@ -15,6 +15,7 @@ stack:
   - "socket-io"
   - "mongodb"
 coverAlt: ""
+picture: "none"
 routeTitle: ""
 route: []
 problem: ""

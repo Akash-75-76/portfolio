@@ -4,4 +4,5 @@ detail: "EC2, Lambda, API Gateway, S3, Amplify"
 proof: "Deployed apps on AWS at The Frick. CodeHub runs on EC2 and keeps its commits in S3. AWS Certified Cloud Practitioner."
 lines:
   - "devops-and-cloud"
+group: "Tools"
 order: 70

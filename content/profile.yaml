@@ -1,5 +1,12 @@
 name: "Akash Deshmukh"
 boardLine: "DevOps, cloud and backend"
+boardWords:
+  - "CI/CD pipelines"
+  - "Azure and AWS"
+  - "Node.js APIs"
+  - "Docker and Nginx"
+  - "Auto rollback"
+  - "FastAPI and LLMs"
 headline: "I build backends, and the pipelines that ship them safely."
 intro: "I'm a DevOps Engineer Intern at PropMv and a final-year IT student in Pune. Before this, I spent a year building APIs and SaaS features at The Frick."
 availability: "Open to full-time internships now, and full-time jobs from June 2027."

@@ -16,6 +16,7 @@ stack:
   - "pm2"
   - "react"
 coverAlt: ""
+picture: "commits"
 routeTitle: "Where a commit goes"
 route:
   - label: "init"

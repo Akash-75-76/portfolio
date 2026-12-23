@@ -4,4 +4,5 @@ detail: "Version control"
 proof: "Used in every project here."
 lines:
   - "devops-and-cloud"
+group: "Tools"
 order: 10

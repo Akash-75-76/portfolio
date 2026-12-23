@@ -16,6 +16,7 @@ stack:
   - "mongodb"
   - "socket-io"
 coverAlt: ""
+picture: "chat"
 routeTitle: "How a message arrives"
 route:
   - label: "Join"

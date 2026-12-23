@@ -4,4 +4,5 @@ detail: "SQL database"
 proof: "Used behind REST APIs at The Frick."
 lines:
   - "backend-and-data"
+group: "Backend"
 order: 45

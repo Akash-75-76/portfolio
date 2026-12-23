@@ -1,6 +1,7 @@
 name: "C++"
 icon: "/images/skills/c-plus-plus/icon.svg"
-detail: "Programming language"
+detail: ""
 proof: ""
 lines: []
-order: 220
+group: "Languages"
+order: 203

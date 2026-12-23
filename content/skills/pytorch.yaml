@@ -4,4 +4,5 @@ detail: "Runs the models"
 proof: "Runs the T5 model in the summarizer."
 lines:
   - "ai"
+group: "AI"
 order: 20

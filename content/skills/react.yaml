@@ -4,4 +4,5 @@ detail: "Interfaces"
 proof: "The Frick, PulseCheck, CodeHub and ConvoMeet."
 lines:
   - "frontend"
+group: "Frontend"
 order: 20

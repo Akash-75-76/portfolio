@@ -1,6 +1,7 @@
 name: "Java"
 icon: "/images/skills/java/icon.svg"
-detail: "Programming language"
+detail: ""
 proof: ""
 lines: []
-order: 210
+group: "Languages"
+order: 202

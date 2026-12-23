@@ -2,13 +2,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Project } from '@/lib/types';
 import { colour, Route, Stack } from './parts';
+import { Picture } from './Picture';
 import { ProjectLinks } from './HomePage';
 
 export function ProjectPage({ project: p, following }: { project: Project; following: Project | null }) {
   return (
     <main id="main" style={colour(p.line)}>
       <section className="case-head">
-        <div className="wrap">
+        <div className={p.picture !== 'none' ? 'wrap case-top' : 'wrap'}><div>
           <Link className="back" href="/#work">All work</Link>
           <h1>{p.title}</h1>
           <p className="case-summary">{p.summary}</p>
@@ -18,10 +19,10 @@ export function ProjectPage({ project: p, following }: { project: Project; follo
             {p.status && <div><dt>Status</dt><dd>{p.status}</dd></div>}
           </dl>
           <p className="case-links"><ProjectLinks project={p} /></p>
-        </div>
+        </div>{p.picture !== 'none' && <Picture name={p.picture} />}</div>
       </section>
       {p.route.length > 0 && (
-        <section className="case-route"><div className="wrap"><h2>{p.routeTitle}</h2><Route steps={p.route} /></div></section>
+        <section className="case-route" data-see=""><div className="wrap"><h2>{p.routeTitle}</h2><Route steps={p.route} /></div></section>
       )}
       <div className="wrap case-body">
         {p.problem && <section><h2>The problem</h2><div><p>{p.problem}</p></div></section>}

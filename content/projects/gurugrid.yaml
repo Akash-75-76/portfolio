@@ -12,6 +12,7 @@ stack:
   - "python"
   - "capacitor"
 coverAlt: ""
+picture: "none"
 routeTitle: ""
 route: []
 problem: ""

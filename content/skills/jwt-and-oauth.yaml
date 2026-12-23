@@ -4,4 +4,5 @@ detail: "Login, roles, access control"
 proof: "Secured the APIs at The Frick. PulseCheck and CodeHub use JWT login."
 lines:
   - "backend-and-data"
+group: "Backend"
 order: 90

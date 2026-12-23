@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Pipeline } from '@/lib/types';
+import { Sky } from './Sky';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,7 +56,10 @@ export function Scene({ pipeline, children }: { pipeline: Pipeline; children: Re
   const red = s.phase === 'failed';
   return (
     <>
-      <div className="wrap hero-grid">{children}</div>
+      <div className="view">
+        <Sky />
+        <div className="wrap hero-grid">{children}</div>
+      </div>
       <div className="platform" aria-hidden="true" />
       <div className="yard">
         <div className="wrap">

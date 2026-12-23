@@ -28,6 +28,31 @@ function Evidence({ skill, lines }: { skill: Skill; lines: Line[] }) {
   );
 }
 
+/** Every skill that is not on the map, by group. */
+function Toolbox({ skills }: { skills: Skill[] }) {
+  const groups = [...new Set(skills.map((s) => s.group))].sort((a, b) => GROUPS.indexOf(a) - GROUPS.indexOf(b));
+  if (!skills.length) return null;
+  return (
+    <div className="toolbox">
+      <h3>Also in my toolbox</h3>
+      <dl>
+        {groups.map((g) => (
+          <div key={g} className="tools" data-see="">
+            <dt>{g}</dt>
+            <dd><ul>{skills.filter((s) => s.group === g).map((s, i) => (
+              <li key={s.slug} style={{ '--i': i } as React.CSSProperties}>
+                {s.icon && <span className="logo"><img src={s.icon} alt="" width={18} height={18} loading="lazy" /></span>}
+                <span><strong>{s.name}</strong>{s.detail && <small>{s.detail}</small>}</span>
+              </li>
+            ))}</ul></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+const GROUPS = ['Languages', 'Backend', 'Databases', 'AI', 'Frontend', 'Tools'];
+
 export function SkillMap({ lines, skills, start }: { lines: Line[]; skills: Skill[]; start: string }) {
   const map = useMemo(() => layoutMap(lines, skills), [lines, skills]);
   const shown = skills.filter((s) => s.lines.length > 0);
@@ -39,13 +64,16 @@ export function SkillMap({ lines, skills, start }: { lines: Line[]; skills: Skil
     <>
       <div className={map.panel ? 'map-wide map-inset' : 'map-wide'}>
         <div className="scroll">
-          <svg className="map" viewBox={`0 0 ${map.width} ${map.height}`} style={{ minWidth: map.width * 0.78 }} role="group" aria-label="Map of my skills. Choose a station to see where I used it.">
-            {map.lines.map(({ line, d }) => <path key={line.slug} d={d} className="rail" style={{ stroke: line.colour }} />)}
+          <svg className="map" viewBox={`0 0 ${map.width} ${map.height}`} style={{ minWidth: map.width * 0.78 }} data-see="" data-loop="" role="group" aria-label="Map of my skills. Choose a station to see where I used it.">
+            {map.lines.map(({ line, d }) => <path key={line.slug} d={d} pathLength={1} className="rail" style={{ stroke: line.colour }} />)}
+            {map.lines.map(({ line, d }, i) => (
+              <g key={line.slug} className="metro" style={{ offsetPath: `path('${d}')`, '--i': i } as React.CSSProperties}><rect x="-19" y="-9" width="38" height="18" rx="9" /><path d="M-11 0h5M-3 0h5M5 0h5" /></g>
+            ))}
             {map.lines.map(({ line, y }) => {
               const w = line.name.length * 8.6 + 26;
               return (
                 <g key={line.slug} transform={`translate(50 ${y - 72})`}>
-                  <rect width={w} height="30" rx="4" fill={line.colour} />
+                  <rect width={w} height="30" rx="15" fill={line.colour} />
                   <text x={w / 2} y="20.500" textAnchor="middle" className="line-name">{line.name}</text>
                 </g>
               );
@@ -54,7 +82,7 @@ export function SkillMap({ lines, skills, start }: { lines: Line[]; skills: Skil
               const y = ys[0], far = ys[ys.length - 1], swap = ys.length > 1, on = skill.slug === slug;
               return (
                 <g
-                  key={skill.slug} className="station" data-on={on} role="button" tabIndex={0} aria-pressed={on} aria-label={skill.name}
+                  key={skill.slug} className="station" style={{ '--x': Math.round((x / map.width) * 100) / 100 } as React.CSSProperties} data-on={on} role="button" tabIndex={0} aria-pressed={on} aria-label={skill.name}
                   onClick={() => pick(skill.slug)}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(skill.slug); } }}
                 >
@@ -92,6 +120,7 @@ export function SkillMap({ lines, skills, start }: { lines: Line[]; skills: Skil
           );
         })}
       </div>
+      <Toolbox skills={skills.filter((s) => s.lines.length === 0)} />
     </>
   );
 }

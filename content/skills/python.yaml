@@ -4,4 +4,5 @@ detail: "AI and backend services"
 proof: "The summarizer, the AI Resume ATS and other model work."
 lines:
   - "ai"
+group: "AI"
 order: 30

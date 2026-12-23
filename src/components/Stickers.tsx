@@ -23,7 +23,7 @@ export function Stickers({ stickers }: { stickers: About['stickers'] }) {
   const up = () => { drag.current = null; };
 
   return (
-    <figure className="laptop">
+    <figure className="laptop" data-see="">
       <ul className="lid">
         {stickers.map((s, i) => {
           const [left, y, tilt] = SPOTS[i % SPOTS.length];
@@ -33,7 +33,7 @@ export function Stickers({ stickers }: { stickers: About['stickers'] }) {
             <li
               key={i} className={`sticker sticker-${s.colour}${s.text ? '' : ' sticker-logo'}`} title={s.text || s.tech?.name}
               onPointerDown={down(i)} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-              style={{ left: `${left + shift}%`, top: `${y + shift}%`, zIndex: top.indexOf(i) + 1, transform: `translate(${m.x}px, ${m.y}px) rotate(${tilt}deg)` } as CSSProperties}
+              style={{ left: `${left + shift}%`, top: `${y + shift}%`, zIndex: top.indexOf(i) + 1, '--i': i, transform: `translate(${m.x}px, ${m.y}px) rotate(${tilt}deg)` } as CSSProperties}
             >
               {s.tech?.icon && <img src={s.tech.icon} alt={s.text ? '' : s.tech.name} width={34} height={34} draggable={false} />}
               {s.text && <span>{s.text}</span>}

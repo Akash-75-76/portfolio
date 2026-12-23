@@ -4,4 +4,5 @@ detail: "Android apps from web code"
 proof: "In GuruGrid, my final-year team project, one React codebase becomes both the website and the Android app. Work in progress."
 lines:
   - "frontend"
+group: "Frontend"
 order: 90

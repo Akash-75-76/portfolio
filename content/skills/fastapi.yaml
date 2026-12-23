@@ -5,4 +5,5 @@ proof: "Serves the T5 summarizer and the AI Resume ATS."
 lines:
   - "backend-and-data"
   - "ai"
+group: "Backend"
 order: 35

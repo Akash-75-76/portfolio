@@ -4,4 +4,5 @@ detail: "T5 and BERT models"
 proof: "Fine-tuned a T5 model and published it on the Hugging Face Hub."
 lines:
   - "ai"
+group: "AI"
 order: 10

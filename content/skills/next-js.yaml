@@ -4,4 +4,5 @@ detail: "Full-stack React"
 proof: "SaaS features at The Frick, plus LinkUp, DevForge, AIChat and this website."
 lines:
   - "frontend"
+group: "Frontend"
 order: 40

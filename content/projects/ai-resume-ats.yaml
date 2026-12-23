@@ -11,6 +11,7 @@ stack:
   - "python"
   - "fastapi"
 coverAlt: ""
+picture: "none"
 routeTitle: ""
 route: []
 problem: ""

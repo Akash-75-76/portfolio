@@ -1,6 +1,7 @@
 name: "MySQL"
 icon: "/images/skills/mysql/icon.svg"
-detail: "SQL database"
+detail: ""
 proof: ""
 lines: []
+group: "Databases"
 order: 200

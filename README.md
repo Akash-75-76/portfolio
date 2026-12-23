@@ -23,8 +23,11 @@ Open the admin panel, edit, and press **Save**. You do not need to touch the cod
 | Add a demo link after deploying a project | Projects, open the project, **Live demo link**. The button appears by itself. Clear the "Demo coming soon" note too. |
 | Add a new project | Projects, **Add**. Tick **Featured** to give it its own page. |
 | Hide a project | Projects, untick **Show on the site** |
-| Add a skill | Skills (metro map). Choose its lines and it gets a place on the map. |
+| Add a skill | Skills (map and toolbox). Choose its lines and it gets a place on the map. With no line, it goes to the toolbox below. |
 | Add a job | Experience, **Add** |
+| Add a certificate or letter | About, **Certificates and letters**. Add a picture and the PDF. |
+| Change the flip board on the sign | Profile and contact, **Flip board** (16 letters at most) |
+| Give a project a moving picture | Projects, open the project, **Moving picture** |
 | Change the resume | Profile and contact, **Resume (PDF)** |
 | Change headline, email or availability | Profile and contact |
 
