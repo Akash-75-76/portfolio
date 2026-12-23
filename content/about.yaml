@@ -13,22 +13,22 @@ education:
     place: "Shri Swami Vivekanand English High School, Akot"
     result: "98.40%"
     year: "2021"
-papersTitle: "Certificate and experience letter"
+papersTitle: "Certificates and experience letter"
 certificates:
   - name: "AWS Certified Cloud Practitioner"
     detail: "Amazon Web Services, valid March 2026 to March 2029"
     image: "/images/about/certificates/0/image.webp"
     file: "/files/certificates/0/file.pdf"
     url: "https://aws.amazon.com/verification"
-  - name: "Experience letter from The Frick"
-    detail: "Software Developer Intern, November 2025 to October 2026"
+  - name: "Getting Started with DevOps on AWS"
+    detail: "AWS Training and Certification, completed August 2025"
     image: "/images/about/certificates/1/image.webp"
     file: "/files/certificates/1/file.pdf"
     url: null
-  - name: "Getting Started with DevOps on AWS"
-    detail: "Course"
-    image: null
-    file: null
+  - name: "Experience letter from The Frick"
+    detail: "Software Developer Intern, November 2025 to October 2026"
+    image: "/images/about/certificates/2/image.webp"
+    file: "/files/certificates/2/file.pdf"
     url: null
 stickers:
   - text: "AWS Certified Cloud Practitioner"

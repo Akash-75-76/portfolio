@@ -3,11 +3,13 @@ import localFont from 'next/font/local';
 import { getSite } from '@/lib/content';
 import { siteUrl } from '@/lib/admin';
 
-const latin = localFont({ src: '../fonts/anek-latin.woff2', variable: '--font-latin', weight: '100 800', declarations: [{ prop: 'font-stretch', value: '75% 125%' }], display: 'swap' });
+const display = localFont({ src: '../fonts/red-hat-display.woff2', variable: '--font-display', weight: '300 900', display: 'swap' });
+const text = localFont({ src: '../fonts/red-hat-text.woff2', variable: '--font-text', weight: '300 700', display: 'swap' });
+const mono = localFont({ src: '../fonts/red-hat-mono.woff2', variable: '--font-mono', weight: '300 700', display: 'swap' });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getSite();
-  const title = `${profile.name}: ${profile.boardLine}`;
+  const title = `${profile.name}: ${profile.roleLine}`;
   return {
     metadataBase: new URL(siteUrl),
     title: { default: title, template: `%s | ${profile.name}` },
@@ -17,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: '#07424D' };
+export const viewport: Viewport = { themeColor: '#15122E' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={latin.variable}><body>{children}</body></html>;
+  return <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}><body>{children}</body></html>;
 }

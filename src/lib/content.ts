@@ -56,8 +56,8 @@ export const getSite = cache(async (): Promise<Site> => {
     .sort((a, b) => a.order - b.order);
 
   return {
-    profile: { ...profile, boardWords: profile.boardWords.filter(Boolean) },
-    pipeline: { title: pipeline.title, stages: [...pipeline.stages], failStage: pipeline.failStage ?? pipeline.stages.length - 1, startVersion: pipeline.startVersion ?? 1 },
+    profile,
+    pipeline: { title: pipeline.title, codeFile: pipeline.codeFile, code: pipeline.code, rollbackLine: pipeline.rollbackLine, stages: [...pipeline.stages], failStage: pipeline.failStage ?? pipeline.stages.length - 1, startVersion: pipeline.startVersion ?? 1 },
     offers: { title: offers.title, items: offers.items.map((i) => ({ ...i, line: line(i.line) })) },
     about: {
       title: about.title,

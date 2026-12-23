@@ -64,11 +64,9 @@ export function SkillMap({ lines, skills, start }: { lines: Line[]; skills: Skil
     <>
       <div className={map.panel ? 'map-wide map-inset' : 'map-wide'}>
         <div className="scroll">
-          <svg className="map" viewBox={`0 0 ${map.width} ${map.height}`} style={{ minWidth: map.width * 0.78 }} data-see="" data-loop="" role="group" aria-label="Map of my skills. Choose a station to see where I used it.">
-            {map.lines.map(({ line, d }) => <path key={line.slug} d={d} pathLength={1} className="rail" style={{ stroke: line.colour }} />)}
-            {map.lines.map(({ line, d }, i) => (
-              <g key={line.slug} className="metro" style={{ offsetPath: `path('${d}')`, '--i': i } as React.CSSProperties}><rect x="-19" y="-9" width="38" height="18" rx="9" /><path d="M-11 0h5M-3 0h5M5 0h5" /></g>
-            ))}
+          <svg className="map" viewBox={`0 0 ${map.width} ${map.height}`} style={{ minWidth: map.width * 0.78 }} data-see="" data-loop="" role="group" aria-label="Map of my skills. Choose a skill to see where I used it.">
+            {map.lines.map(({ line, d }) => <path key={line.slug} d={d} pathLength={1} className="link-line" style={{ stroke: line.colour }} />)}
+            {map.lines.map(({ line, d }, i) => [0, 1].map((k) => <circle key={line.slug + k} r="6" className="signal" style={{ offsetPath: `path('${d}')`, '--i': i + k * 2.4 } as React.CSSProperties} />))}
             {map.lines.map(({ line, y }) => {
               const w = line.name.length * 8.6 + 26;
               return (
@@ -82,16 +80,15 @@ export function SkillMap({ lines, skills, start }: { lines: Line[]; skills: Skil
               const y = ys[0], far = ys[ys.length - 1], swap = ys.length > 1, on = skill.slug === slug;
               return (
                 <g
-                  key={skill.slug} className="station" style={{ '--x': Math.round((x / map.width) * 100) / 100 } as React.CSSProperties} data-on={on} role="button" tabIndex={0} aria-pressed={on} aria-label={skill.name}
+                  key={skill.slug} className="skill" style={{ '--x': Math.round((x / map.width) * 100) / 100 } as React.CSSProperties} data-on={on} role="button" tabIndex={0} aria-pressed={on} aria-label={skill.name}
                   onClick={() => pick(skill.slug)}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(skill.slug); } }}
                 >
-                  {swap && <path d={`M${x} ${y}V${far}`} className="swap-edge" />}
-                  {swap && <path d={`M${x} ${y}V${far}`} className="swap" />}
-                  {swap && <circle cx={x} cy={far} r="7" fill={colours[colours.length - 1]} />}
-                  <circle cx={x} cy={y} r="25" className="ring" style={{ stroke: swap ? undefined : colours[0] }} />
+                  {swap && <path d={`M${x} ${y}V${far}`} className="join" />}
+                  {swap && <circle cx={x} cy={far} r="9" className="join-end" style={{ fill: colours[colours.length - 1] }} />}
+                  <rect x={x - 26} y={y - 26} width="52" height="52" rx="17" className="ring" style={{ stroke: colours[0] }} />
                   {skill.icon ? <image href={skill.icon} x={x - 14} y={y - 14} width="28" height="28" /> : <text x={x} y={y + 5} textAnchor="middle" className="initial">{skill.name[0]}</text>}
-                  <text x={x} y={swap ? y - 36 : y + 46} textAnchor="middle" className="station-name">{skill.name}</text>
+                  <text x={x} y={swap ? y - 36 : y + 46} textAnchor="middle" className="skill-name">{skill.name}</text>
                 </g>
               );
             })}

@@ -37,8 +37,7 @@ export default config({
       format: 'yaml',
       schema: {
         name: fields.text({ label: 'Name', validation: { isRequired: true } }),
-        boardLine: fields.text({ label: 'Small line on the station board' }),
-        boardWords: fields.array(fields.text({ label: 'Text (16 letters at most)', validation: { length: { max: 16 } } }), { label: 'Flip board on the station sign', itemLabel: (p) => p.value }),
+        roleLine: fields.text({ label: 'What you do, in one line', description: 'Used in the browser tab, Google and link previews.' }),
         headline: fields.text({ label: 'Headline', description: 'The first sentence a recruiter reads.' }),
         intro: paragraph('Introduction'),
         availability: fields.text({ label: 'Availability', description: 'Leave empty to hide once you have a job.' }),
@@ -57,7 +56,26 @@ export default config({
       format: 'yaml',
       schema: {
         title: fields.text({ label: 'Title' }),
-        stages: fields.array(fields.object({ name: fields.text({ label: 'Stage' }), status: fields.text({ label: 'Text while the release is here' }) }), {
+        codeFile: fields.text({ label: 'File name in the editor' }),
+        code: fields.text({ label: 'Code in the editor', multiline: true }),
+        rollbackLine: fields.text({ label: 'Code to light up on a rollback' }),
+        stages: fields.array(fields.object({
+          name: fields.text({ label: 'Stage' }),
+          status: fields.text({ label: 'Line in the terminal' }),
+          icon: fields.select({
+            label: 'Icon',
+            options: [
+              { label: 'Commit', value: 'commit' },
+              { label: 'Test tube', value: 'test' },
+              { label: 'Package', value: 'build' },
+              { label: 'Rocket', value: 'deploy' },
+              { label: 'Heartbeat', value: 'check' },
+              { label: 'Pulse', value: 'live' },
+            ],
+            defaultValue: 'commit',
+          }),
+          codeLine: fields.text({ label: 'Code to light up', description: 'Part of the line in the file above. Can be empty.' }),
+        }), {
           label: 'Stages, in order',
           itemLabel: (p) => p.fields.name.value,
         }),
@@ -232,7 +250,7 @@ export default config({
         icon: fields.image({ label: 'Logo (SVG or PNG)', directory: 'public/images/skills', publicPath: '/images/skills/' }),
         detail: fields.text({ label: 'What exactly', description: 'For example "EC2, Lambda, S3"' }),
         proof: paragraph('Where you have used it'),
-        lines: fields.multiRelationship({ label: 'Lines on the map', description: 'Two lines make it an interchange station. None puts it in the toolbox.', collection: 'lines' }),
+        lines: fields.multiRelationship({ label: 'Lines on the map', description: 'A skill can be on two lines. With none, it goes to the toolbox.', collection: 'lines' }),
         group: fields.select({
           label: 'Toolbox group',
           description: 'For skills that are not on the map.',

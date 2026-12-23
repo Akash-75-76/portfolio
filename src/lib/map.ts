@@ -1,15 +1,15 @@
 import type { Line, Skill } from './types';
 
-export type Station = { skill: Skill; x: number; ys: number[]; colours: string[] };
+export type Node = { skill: Skill; x: number; ys: number[]; colours: string[] };
 export type MapLine = { line: Line; d: string; y: number };
 
 const GAP = 116, LEFT = 74, TOP = 66, ROW = 152;
-/** Where each line bends, so it reads as a map and not a table. */
+/** Where each line bends, so it reads as a network and not a table. */
 const BENDS = [{ at: 2, dy: -22 }, { at: 5, dy: 20 }, { at: 2, dy: 24 }, { at: 1, dy: -18 }];
 
 /**
  * Places every skill on the map from its lines and order alone, so new skills need no layout work.
- * A skill on two lines sits in the same column on both and becomes an interchange.
+ * A skill on two lines sits in the same column on both and joins them.
  */
 export function layoutMap(lines: Line[], skills: Skill[]) {
   const shown = skills.filter((s) => s.lines.length > 0).sort((a, b) => a.order - b.order);
@@ -29,11 +29,11 @@ export function layoutMap(lines: Line[], skills: Skill[]) {
   const mapLines: MapLine[] = used.map((line, row) => {
     const end = next.get(line.slug)! - 1;
     const { at, dy } = bend(row);
-    const y0 = yAt(row, 0), y1 = y0 + dy, mid = xAt(at) + GAP / 2, h = Math.abs(dy) / 2;
-    const d = end > at ? `M${xAt(0)} ${y0}H${mid - h}L${mid + h} ${y1}H${xAt(end)}` : `M${xAt(0)} ${y0}H${xAt(end)}`;
+    const y0 = yAt(row, 0), y1 = y0 + dy, mid = xAt(at) + GAP / 2;
+    const d = end > at ? `M${xAt(0)} ${y0}H${mid - 34}C${mid} ${y0} ${mid} ${y1} ${mid + 34} ${y1}H${xAt(end)}` : `M${xAt(0)} ${y0}H${xAt(end)}`;
     return { line, d, y: y0 };
   });
-  const stations: Station[] = shown.map((skill) => {
+  const stations: Node[] = shown.map((skill) => {
     const c = col.get(skill.slug)!;
     const rows = used.map((l, i) => (skill.lines.includes(l.slug) ? i : -1)).filter((i) => i >= 0);
     return { skill, x: xAt(c), ys: rows.map((r) => yAt(r, c)), colours: rows.map((r) => used[r].colour) };

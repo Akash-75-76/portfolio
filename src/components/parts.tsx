@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { Browser, Cloud, DownloadSimple, EnvelopeSimple, GithubLogo, LinkedinLogo, List, MagnifyingGlass, RocketLaunch, HardDrives, ShieldCheck, Sparkle } from '@phosphor-icons/react/dist/ssr';
+import { Browser, Cloud, DownloadSimple, EnvelopeSimple, GitBranch, GithubLogo, LinkedinLogo, List, MagnifyingGlass, RocketLaunch, HardDrives, ShieldCheck, Sparkle } from '@phosphor-icons/react/dist/ssr';
 import type { CSSProperties } from 'react';
-import { Flap } from './Flap';
 import type { Line, OfferIcon, Profile, Step, Tech } from '@/lib/types';
 
 export const colour = (line: Line) => ({ '--c': line.colour }) as CSSProperties;
@@ -23,7 +22,7 @@ export function Stack({ items, label = 'Built with' }: { items: Tech[]; label?: 
   );
 }
 
-/** A process drawn as a metro line. `short` hides the explanations. */
+/** A process drawn as connected steps. `short` hides the explanations. */
 export function Route({ steps, short = false }: { steps: Step[]; short?: boolean }) {
   return (
     <ol className={short ? 'route route-short' : 'route'} style={{ '--n': steps.length } as CSSProperties}>
@@ -32,34 +31,21 @@ export function Route({ steps, short = false }: { steps: Step[]; short?: boolean
   );
 }
 
-export function Board({ profile, words = [] }: { profile: Pick<Profile, 'name' | 'boardLine'>; words?: string[] }) {
-  return (
-    <div className="board-stand">
-      <div className="board">
-        <span className="board-name">{profile.name}</span>
-        {profile.boardLine && <span className="board-line">{profile.boardLine}</span>}
-        <Flap words={words} />
-      </div>
-    </div>
-  );
-}
-
-const NAV = [['Work', '/#work'], ['Experience', '/#experience'], ['Certificates', '/#certificates'], ['Skills', '/#skills'], ['About', '/#about'], ['Contact', '/#contact']];
+/** Sections shown as open files. The word before the dot is what a visitor needs. */
+const NAV = [['work', 'ts'], ['experience', 'log'], ['certificates', 'pdf'], ['skills', 'json'], ['about', 'md'], ['contact', 'sh']];
+const Tabs = () => NAV.map(([name, end]) => <Link key={name} href={`/#${name}`} data-tab={name}>{name}<i>.{end}</i></Link>);
 
 export function Header({ profile }: { profile: Profile }) {
   return (
     <header className="top">
       <div className="wrap top-row">
         <Link href="/" className="top-name">{profile.name}</Link>
-        <nav className="top-nav" aria-label="Main">{NAV.map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}</nav>
-        {profile.resume && <a className="btn btn-yellow btn-small" href={profile.resume} target="_blank" rel="noopener"><DownloadSimple size={18} weight="bold" aria-hidden />Resume</a>}
+        <nav className="top-nav" aria-label="Main"><Tabs /></nav>
+        {profile.resume && <a className="btn btn-main btn-small" href={profile.resume} target="_blank" rel="noopener"><DownloadSimple size={18} weight="bold" aria-hidden />Resume</a>}
         <details className="menu">
           <summary aria-label="Menu"><List size={26} aria-hidden /></summary>
-          <nav aria-label="Main">{NAV.map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}</nav>
+          <nav aria-label="Main"><Tabs /></nav>
         </details>
-      </div>
-      <div className="ride" aria-hidden="true">
-        <svg viewBox="0 0 46 18"><path d="M2 2H32C40 2 45 9 45 14H2Z" fill="#F4F7F7" /><path d="M2 10H44.500L45 14H2Z" fill="#FFC91F" /><path d="M7 5h6v4H7zM16 5h6v4h-6zM25 5h6v4h-6z" fill="#07424D" /></svg>
       </div>
     </header>
   );
@@ -75,5 +61,12 @@ export function SocialLinks({ profile }: { profile: Profile }) {
 }
 
 export function MailButton({ email }: { email: string }) {
-  return <a className="btn btn-yellow" href={`mailto:${email}`}><EnvelopeSimple size={20} weight="fill" aria-hidden />Email me</a>;
+  return <a className="btn btn-main" href={`mailto:${email}`}><EnvelopeSimple size={20} weight="fill" aria-hidden />Email me</a>;
+}
+
+/** Like the bar at the bottom of an editor: the open file, and how far down the page you are. */
+export function StatusBar() {
+  return (
+    <div className="status-bar" aria-hidden="true"><GitBranch size={17} weight="bold" /><span>main</span><span data-file="">akash.ts</span><span data-percent="">0%</span></div>
+  );
 }

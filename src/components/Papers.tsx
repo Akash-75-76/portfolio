@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { ArrowSquareOut, FilePdf, MagnifyingGlassPlus, X } from '@phosphor-icons/react';
 import type { About } from '@/lib/types';
 
-/** Certificates and letters as papers on the wall. Choosing one opens it large. */
+/** Certificates and letters as framed pages. Choosing one opens it large. */
 export function Papers({ papers }: { papers: About['certificates'] }) {
   const box = useRef<HTMLDialogElement>(null);
   const [at, choose] = useState(0);
@@ -33,7 +33,7 @@ export function Papers({ papers }: { papers: About['certificates'] }) {
             </div>
             {paper.image && <div className="viewer-page"><img src={paper.image} alt={`${paper.name}. ${paper.detail}`} /></div>}
             <p className="viewer-links">
-              {paper.file && <a className="btn btn-yellow btn-small" href={paper.file} target="_blank" rel="noopener"><FilePdf size={20} weight="fill" aria-hidden />Open PDF</a>}
+              {paper.file && <a className="btn btn-main btn-small" href={paper.file} target="_blank" rel="noopener"><FilePdf size={20} weight="fill" aria-hidden />Open PDF</a>}
               {paper.url && <a className="link" href={paper.url} target="_blank" rel="noopener"><ArrowSquareOut size={19} weight="bold" aria-hidden />Check it at the source</a>}
             </p>
           </div>

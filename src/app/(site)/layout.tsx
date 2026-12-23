@@ -1,8 +1,8 @@
 import '../site.css';
-import '../motion.css';
+import '../scenes.css';
 import { getSite } from '@/lib/content';
 import { siteUrl } from '@/lib/admin';
-import { Header } from '@/components/parts';
+import { Header, StatusBar } from '@/components/parts';
 import { Motion } from '@/components/Motion';
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -17,6 +17,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <a className="skip" href="#main">Skip to content</a>
       <Header profile={profile} />
       {children}
+      <StatusBar />
       <Motion />
       <footer className="foot"><div className="wrap"><p>{profile.name}, Pune, India</p><p>Built with Next.js. The content lives in Git and is edited through its own admin panel.</p></div></footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />

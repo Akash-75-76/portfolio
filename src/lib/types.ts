@@ -14,10 +14,14 @@ export type Job = {
   line: Line; bullets: string[]; storyTitle: string; storyText: string; stack: Tech[];
 };
 export type Profile = {
-  name: string; boardLine: string; boardWords: string[]; headline: string; intro: string; availability: string; email: string;
+  name: string; roleLine: string; headline: string; intro: string; availability: string; email: string;
   github: string | null; linkedin: string | null; resume: string | null; contactTitle: string; contactText: string; seoDescription: string;
 };
-export type Pipeline = { title: string; stages: { name: string; status: string }[]; failStage: number; startVersion: number };
+export type StageIcon = 'commit' | 'test' | 'build' | 'deploy' | 'check' | 'live';
+export type Pipeline = {
+  title: string; codeFile: string; code: string; rollbackLine: string;
+  stages: { name: string; status: string; icon: StageIcon; codeLine: string }[]; failStage: number; startVersion: number;
+};
 export type OfferIcon = 'rocket' | 'server' | 'search' | 'spark' | 'cloud' | 'shield' | 'browser';
 export type Offers = { title: string; items: { title: string; text: string; proof: string; line: Line; icon: OfferIcon }[] };
 export type StickerColour = 'white' | 'yellow' | 'teal' | 'purple' | 'orange';

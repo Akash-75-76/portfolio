@@ -3,13 +3,15 @@ import Image from 'next/image';
 import { ArrowRight, Certificate, Code, Play } from '@phosphor-icons/react/dist/ssr';
 import { Fragment, type CSSProperties } from 'react';
 import type { Project, Site } from '@/lib/types';
-import { Board, colour, MailButton, OfferGlyph, Route, SocialLinks, Stack } from './parts';
+import { colour, MailButton, OfferGlyph, Route, SocialLinks, Stack } from './parts';
 import { CopyEmail } from './CopyEmail';
 import { Papers } from './Papers';
 import { Picture } from './Picture';
-import { Scene } from './Scene';
+import { Pipeline } from './Pipeline';
 import { SkillMap } from './SkillMap';
 import { Stickers } from './Stickers';
+import { Terminal } from './Terminal';
+import { Tokens } from './Tokens';
 
 export function ProjectLinks({ project }: { project: Project }) {
   if (!project.demoUrl && !project.codeUrl) return null;
@@ -51,15 +53,15 @@ export function HomePage({ site }: { site: Site }) {
   return (
     <main id="main">
       <section className="hero">
-        <Scene pipeline={pipeline}>
+        <Tokens />
+        <Pipeline data={pipeline}>
           <div className="hero-text">
             <h1>{profile.headline.split(' ').map((w, i) => <Fragment key={i}>{' '}<span className="rise"><span style={{ '--i': i } as CSSProperties}>{w}</span></span></Fragment>)}</h1>
             <p className="hero-intro">{profile.intro}</p>
             <div className="actions"><MailButton email={profile.email} /><SocialLinks profile={profile} /></div>
             {profile.availability && <p className="available"><span className="available-dot" aria-hidden="true" />{profile.availability}</p>}
           </div>
-          <Board profile={profile} words={profile.boardWords} />
-        </Scene>
+        </Pipeline>
       </section>
 
       <section className="band" id="offers">
@@ -106,7 +108,7 @@ export function HomePage({ site }: { site: Site }) {
         <div className="wrap">
           <h2>Experience</h2>
           <ol className="jobs">
-            <li className="jobs-train" aria-hidden="true"><svg viewBox="0 0 40 74"><rect x="3" y="2" width="34" height="70" rx="15" fill="#F4F7F7" stroke="#0B1F24" strokeWidth="3" /><rect x="9" y="10" width="22" height="12" rx="5" fill="#07424D" /><rect x="9" y="28" width="22" height="12" rx="5" fill="#07424D" /><path d="M4.500 46h31v8h-31z" fill="#FFC91F" /><circle cx="12" cy="62" r="3.500" fill="#FFC91F" /><circle cx="28" cy="62" r="3.500" fill="#FFC91F" /></svg></li>
+            <li className="jobs-head-tag" aria-hidden="true">HEAD</li>
             {jobs.map((j) => (
               <li className="job" key={j.slug} style={colour(j.line)}>
                 <div className="job-when"><p>{j.start} to {j.end === 'Present' ? 'now' : j.end}</p><p>{j.place}</p></div>
@@ -141,7 +143,7 @@ export function HomePage({ site }: { site: Site }) {
       <section className="band band-tint" id="skills">
         <div className="wrap">
           <h2>Skills, and where I used them</h2>
-          <p className="lead">Choose a station. A station on two lines is a skill I use in both.</p>
+          <p className="lead">Choose a skill to see where I used it. A skill joined to two lines belongs to both.</p>
           <SkillMap lines={lines} skills={skills} start="github-actions" />
         </div>
       </section>
@@ -162,6 +164,7 @@ export function HomePage({ site }: { site: Site }) {
       </section>
 
       <section className="hero contact" id="contact">
+        <Tokens className="tokens-end" />
         <div className="wrap contact-row">
           <div>
             <h2>{profile.contactTitle}</h2>
@@ -169,17 +172,8 @@ export function HomePage({ site }: { site: Site }) {
             <p className="contact-mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
             <div className="actions"><MailButton email={profile.email} /><CopyEmail email={profile.email} /><SocialLinks profile={profile} /></div>
           </div>
-          <Board profile={{ name: 'Your team', boardLine: 'Akash gets on here' }} />
+          <Terminal site={site} />
         </div>
-        <div className="arrival" aria-hidden="true" data-see="">
-          <svg viewBox="0 0 420 72">
-            {[0, 124].map((x) => <g key={x}><rect x={x + 2} y="6" width="118" height="50" rx="14" fill="#F4F7F7" /><rect x={x + 2} y="38" width="118" height="9" fill="#FFC91F" />{[14, 44, 74].map((w) => <rect key={w} x={x + w} y="15" width="24" height="16" rx="6" fill="#0A505D" />)}<circle cx={x + 28} cy="60" r="9" fill="#0B1F24" /><circle cx={x + 94} cy="60" r="9" fill="#0B1F24" /></g>)}
-            <path d="M262 6H346C388 6 414 32 416 56H250V18A12 12 0 0 1 262 6Z" fill="#F4F7F7" /><path d="M250 38H408L413 47H250Z" fill="#FFC91F" />
-            <path d="M346 14C366 15 382 23 392 32H346Z" fill="#0A505D" /><rect x="262" y="15" width="24" height="16" rx="6" fill="#0A505D" /><rect className="door" x="300" y="13" width="28" height="42" rx="7" fill="#0A505D" />
-            <circle cx="278" cy="60" r="9" fill="#0B1F24" /><circle cx="376" cy="60" r="9" fill="#0B1F24" />
-          </svg>
-        </div>
-        <div className="platform" aria-hidden="true" />
       </section>
     </main>
   );
