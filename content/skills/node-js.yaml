@@ -1,0 +1,7 @@
+name: "Node.js"
+icon: "/images/skills/node-js/icon.svg"
+detail: "Backend runtime"
+proof: "My main backend runtime: The Frick, PulseCheck, LinkUp and CodeHub."
+lines:
+  - "backend-and-data"
+order: 15

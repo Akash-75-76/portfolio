@@ -1,0 +1,43 @@
+title: "LinkUp"
+published: true
+featured: true
+order: 4
+line: "backend-and-data"
+summary: "A professional networking app with profiles, posts, connection requests and live chat."
+role: "Solo project"
+period: "October 2025 to June 2026"
+status: ""
+demoUrl: "https://link-up-3p9p.vercel.app/"
+codeUrl: "https://github.com/Akash-75-76/LinkUp"
+stack:
+  - "next-js"
+  - "node-js"
+  - "express"
+  - "mongodb"
+  - "socket-io"
+coverAlt: ""
+routeTitle: "How a message arrives"
+route:
+  - label: "Join"
+    detail: "Your browser opens a live connection and says who you are."
+  - label: "Online"
+    detail: "The server remembers your connection and tells others."
+  - label: "Catch up"
+    detail: "Unread notifications are sent to you."
+  - label: "Send"
+    detail: "A message is saved in MongoDB."
+  - label: "Deliver"
+    detail: "If the other person is online, it reaches them at once."
+problem: "In a networking app, many people act at the same time: connecting, posting and chatting. Everyone involved should see it live, and nothing should get lost."
+built:
+  - "An Express and MongoDB API for accounts, profiles, posts, comments and connections."
+  - "Live chat, online status and notifications with Socket.IO."
+  - "Photo and video uploads to Cloudinary."
+  - "The website on Vercel, and the API on Render, where Socket.IO connections can stay open."
+decisions:
+  - choice: "Save first, then deliver"
+    why: "Chat messages go to the database as well as the live connection, so nothing is lost if someone is offline."
+hardTitle: "Sign-up broke when a photo was attached"
+hardText: "Adding a profile photo changed the sign-up request to form data, and the education and work history started arriving as plain text instead of lists. I logged the raw request, saw the difference, and wrote a parser with safe fallbacks and a default photo."
+next: ""
+gallery: []

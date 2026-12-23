@@ -1,0 +1,8 @@
+name: "DynamoDB"
+icon: "/images/skills/dynamodb/icon.svg"
+detail: "AWS key-value database"
+proof: "Used in the AWS stack at The Frick."
+lines:
+  - "devops-and-cloud"
+  - "backend-and-data"
+order: 80

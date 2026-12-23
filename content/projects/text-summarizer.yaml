@@ -1,0 +1,25 @@
+title: "Text Summarizer"
+published: true
+featured: false
+order: 6
+line: "ai"
+summary: "A T5 model I fine-tuned to shorten long text and conversations, served through a FastAPI endpoint and a simple web page."
+role: ""
+period: ""
+status: "Demo coming soon"
+codeUrl: "https://github.com/Akash-75-76/Text-Summerizer"
+stack:
+  - "python"
+  - "fastapi"
+  - "pytorch"
+  - "hugging-face"
+coverAlt: ""
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

@@ -1,0 +1,7 @@
+name: "GitHub Actions"
+icon: "/images/skills/github-actions/icon.svg"
+detail: "CI/CD pipelines"
+proof: "I built and fixed the CI/CD pipelines at PropMv with it: test, build, deploy, health check and rollback. It also deploys CodeHub to EC2."
+lines:
+  - "devops-and-cloud"
+order: 20

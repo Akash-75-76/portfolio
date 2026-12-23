@@ -1,0 +1,24 @@
+title: "TradeX"
+published: true
+featured: false
+order: 13
+line: "backend-and-data"
+summary: "A practice version of a stock broker app: sign-up and login, holdings, positions and buy orders saved in MongoDB."
+role: ""
+period: ""
+status: ""
+stack:
+  - "react"
+  - "node-js"
+  - "express"
+  - "mongodb"
+coverAlt: ""
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

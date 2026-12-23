@@ -1,0 +1,24 @@
+title: "CodeArena"
+published: true
+featured: false
+order: 8
+line: "backend-and-data"
+summary: "A coding practice platform with roles, test cases, code execution through Judge0, and a history of every submission."
+role: ""
+period: ""
+status: "Demo coming soon"
+stack:
+  - "next-js"
+  - "typescript"
+  - "prisma"
+  - "docker"
+coverAlt: ""
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

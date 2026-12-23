@@ -1,0 +1,7 @@
+name: "PostgreSQL"
+icon: "/images/skills/postgresql/icon.svg"
+detail: "SQL database"
+proof: "Used behind REST APIs at The Frick."
+lines:
+  - "backend-and-data"
+order: 45

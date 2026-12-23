@@ -1,0 +1,35 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10 # a hanging step stops here, not after 6 hours
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The build also reads every file in /content, so broken content fails here.
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Health check
+        run: |
+          npm start &
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://localhost:3000/api/health
+          curl -fsS http://localhost:3000/ > /dev/null
+          # The admin panel has no login on a laptop, so it must be closed in a production build.
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/keystatic)" = "404"

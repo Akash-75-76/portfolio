@@ -1,0 +1,7 @@
+name: "Prisma"
+icon: "/images/skills/prisma/icon.svg"
+detail: "Database toolkit (ORM)"
+proof: "DevForge, CodeArena and AIChat."
+lines:
+  - "backend-and-data"
+order: 65

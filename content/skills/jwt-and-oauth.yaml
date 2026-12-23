@@ -1,0 +1,7 @@
+name: "JWT and OAuth"
+icon: "/images/skills/jwt-and-oauth/icon.svg"
+detail: "Login, roles, access control"
+proof: "Secured the APIs at The Frick. PulseCheck and CodeHub use JWT login."
+lines:
+  - "backend-and-data"
+order: 90

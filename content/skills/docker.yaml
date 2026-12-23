@@ -1,0 +1,8 @@
+name: "Docker"
+icon: "/images/skills/docker/icon.svg"
+detail: "Containers"
+proof: "Used in AWS deployments at The Frick, and in DevForge and CodeArena."
+lines:
+  - "devops-and-cloud"
+  - "backend-and-data"
+order: 30

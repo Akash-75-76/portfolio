@@ -1,0 +1,45 @@
+title: "CodeHub"
+published: true
+featured: true
+order: 3
+line: "devops-and-cloud"
+summary: "A small version of GitHub: repositories and issues on the web, plus version-control commands that store every commit in AWS S3."
+role: "Solo project"
+period: "August to September 2025"
+status: "Demo coming soon"
+stack:
+  - "node-js"
+  - "express"
+  - "mongodb"
+  - "aws"
+  - "github-actions"
+  - "pm2"
+  - "react"
+coverAlt: ""
+routeTitle: "Where a commit goes"
+route:
+  - label: "init"
+    detail: "Creates a hidden folder that tracks the project."
+  - label: "add"
+    detail: "Copies a file to staging."
+  - label: "commit"
+    detail: "Saves the staged files under a unique ID."
+  - label: "push"
+    detail: "Uploads every commit to S3."
+  - label: "pull"
+    detail: "Brings the commits back from S3."
+  - label: "revert"
+    detail: "Restores the files from any commit."
+problem: "Every developer uses Git, but few see what it does underneath. CodeHub is a small working version, from staging a file to restoring an old commit."
+built:
+  - "Six commands: init, add, commit, push, pull and revert."
+  - "An Express API for users, repositories and issues, with JWT login."
+  - "The backend on AWS EC2 with PM2, and the frontend on AWS Amplify."
+  - "A GitHub Actions workflow that deploys the backend on every push to main."
+decisions:
+  - choice: "S3 for commits, MongoDB for everything else"
+    why: "Commits are files, so they belong in file storage. Users, repositories and issues need to be searched, so they stay in the database."
+hardTitle: ""
+hardText: ""
+next: "Store only what changed between commits instead of full copies, and make the pipeline call the health route after a deploy and go back if it fails, the way I do it at PropMv."
+gallery: []

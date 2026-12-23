@@ -1,0 +1,23 @@
+title: "GuruGrid"
+published: true
+featured: false
+order: 7
+line: "backend-and-data"
+summary: "My final-year team project: college timetables generated automatically, with attendance from a class photo as the next part. One React codebase for the website and, through Capacitor, the Android app."
+role: ""
+period: ""
+status: "In progress"
+stack:
+  - "react"
+  - "python"
+  - "capacitor"
+coverAlt: ""
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

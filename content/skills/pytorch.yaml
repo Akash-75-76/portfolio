@@ -1,0 +1,7 @@
+name: "PyTorch"
+icon: "/images/skills/pytorch/icon.svg"
+detail: "Runs the models"
+proof: "Runs the T5 model in the summarizer."
+lines:
+  - "ai"
+order: 20

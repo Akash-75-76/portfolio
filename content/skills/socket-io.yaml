@@ -1,0 +1,7 @@
+name: "Socket.IO"
+icon: "/images/skills/socket-io/icon.svg"
+detail: "Real-time messages"
+proof: "Live chat, online status and notifications in LinkUp, and chat in ConvoMeet."
+lines:
+  - "backend-and-data"
+order: 100

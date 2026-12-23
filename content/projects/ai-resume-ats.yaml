@@ -1,0 +1,22 @@
+title: "AI Resume ATS"
+published: true
+featured: false
+order: 10
+line: "ai"
+summary: "Reads a resume PDF, compares its meaning with a job description using BERT, and gives a score with suggestions."
+role: ""
+period: ""
+status: "Demo coming soon"
+stack:
+  - "python"
+  - "fastapi"
+coverAlt: ""
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

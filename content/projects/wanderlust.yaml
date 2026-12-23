@@ -1,0 +1,24 @@
+title: "Wanderlust"
+published: true
+featured: false
+order: 12
+line: "backend-and-data"
+summary: "A stay listing site with login, reviews, photo uploads and maps. Only the owner of a listing can change it."
+role: ""
+period: ""
+status: ""
+codeUrl: "https://github.com/Akash-75-76/WanderLust1"
+stack:
+  - "node-js"
+  - "express"
+  - "mongodb"
+coverAlt: ""
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

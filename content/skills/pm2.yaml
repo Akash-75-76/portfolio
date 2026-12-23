@@ -1,0 +1,7 @@
+name: "PM2"
+icon: "/images/skills/pm2/icon.svg"
+detail: "Process manager for Node.js"
+proof: "Handles the running processes in PropMv releases and on the CodeHub server."
+lines:
+  - "devops-and-cloud"
+order: 50

@@ -1,0 +1,23 @@
+title: "AIChat"
+published: true
+featured: false
+order: 9
+line: "ai"
+summary: "A chat app where you pick the AI model. Replies stream in live, and conversations are saved."
+role: ""
+period: ""
+status: "Demo coming soon"
+stack:
+  - "next-js"
+  - "typescript"
+  - "prisma"
+coverAlt: ""
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

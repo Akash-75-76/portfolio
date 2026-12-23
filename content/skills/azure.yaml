@@ -1,0 +1,7 @@
+name: "Azure"
+icon: "/images/skills/azure/icon.svg"
+detail: "Virtual Machines, Blob Storage"
+proof: "PropMv deploys to Azure virtual machines through the pipelines I built. I also worked with Blob Storage for files."
+lines:
+  - "devops-and-cloud"
+order: 60

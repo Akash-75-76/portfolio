@@ -1,0 +1,7 @@
+name: "Express"
+icon: "/images/skills/express/icon.svg"
+detail: "REST APIs"
+proof: "REST APIs at The Frick with login, roles and rate limits, and the APIs behind PulseCheck, LinkUp and CodeHub."
+lines:
+  - "backend-and-data"
+order: 25

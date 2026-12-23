@@ -1,0 +1,16 @@
+title: "Try it: the kind of release pipeline I built at PropMv"
+stages:
+  - name: "Push"
+    status: "Release {v}: code pushed to GitHub."
+  - name: "Test"
+    status: "Release {v}: running the tests."
+  - name: "Build"
+    status: "Release {v}: building the app."
+  - name: "Deploy"
+    status: "Release {v}: going to the server as a new version."
+  - name: "Health check"
+    status: "Release {v}: is the new version answering properly?"
+  - name: "Live"
+    status: "Release {v} is live. Release {old} is kept in case we need it."
+failStage: 5
+startVersion: 24

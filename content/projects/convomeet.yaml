@@ -1,0 +1,26 @@
+title: "ConvoMeet"
+published: true
+featured: false
+order: 11
+line: "frontend"
+summary: "Video calls in the browser with WebRTC, plus live chat during the meeting."
+role: ""
+period: ""
+status: ""
+demoUrl: "https://convomeet-frontend.onrender.com/"
+codeUrl: "https://github.com/Akash-75-76/ConvoMeet"
+stack:
+  - "react"
+  - "node-js"
+  - "socket-io"
+  - "mongodb"
+coverAlt: ""
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

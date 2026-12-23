@@ -1,0 +1,7 @@
+name: "TypeScript"
+icon: "/images/skills/typescript/icon.svg"
+detail: "Typed JavaScript"
+proof: "The Frick, DevForge, CodeArena, AIChat and this website."
+lines:
+  - "frontend"
+order: 60

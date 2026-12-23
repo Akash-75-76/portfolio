@@ -1,0 +1,21 @@
+company: "PropMv"
+order: 1
+role: "DevOps Engineer Intern"
+about: "Property management platform"
+place: "Remote"
+start: "November 2026"
+end: "Present"
+line: "devops-and-cloud"
+bullets:
+  - "Built GitHub Actions pipelines that test, build and deploy to Azure virtual machines, with versioned releases, health checks and automatic rollback."
+  - "Moved the deployment pipelines from AWS EC2 to Azure, and worked with Azure Blob Storage for files."
+  - "Made production releases atomic, with safe Nginx configuration and PM2 process handling."
+  - "Set up a new deployment environment, managed secrets for each environment, and reduced the CI minutes we use."
+storyTitle: "The pipeline that ran for 6 hours"
+storyText: "A test was hanging and holding up the whole CI/CD pipeline for 6 hours. I tracked it down and fixed it, along with other pipeline failures across the frontend and backend."
+stack:
+  - "github-actions"
+  - "azure"
+  - "aws"
+  - "nginx"
+  - "pm2"

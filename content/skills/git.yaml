@@ -1,0 +1,7 @@
+name: "Git"
+icon: "/images/skills/git/icon.svg"
+detail: "Version control"
+proof: "Used in every project here."
+lines:
+  - "devops-and-cloud"
+order: 10

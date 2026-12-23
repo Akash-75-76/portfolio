@@ -1,0 +1,7 @@
+name: "Hugging Face"
+icon: "/images/skills/hugging-face/icon.svg"
+detail: "T5 and BERT models"
+proof: "Fine-tuned a T5 model and published it on the Hugging Face Hub."
+lines:
+  - "ai"
+order: 10

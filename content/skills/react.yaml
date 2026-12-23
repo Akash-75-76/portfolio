@@ -1,0 +1,7 @@
+name: "React"
+icon: "/images/skills/react/icon.svg"
+detail: "Interfaces"
+proof: "The Frick, PulseCheck, CodeHub and ConvoMeet."
+lines:
+  - "frontend"
+order: 20

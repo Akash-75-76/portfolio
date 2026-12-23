@@ -1,0 +1,7 @@
+name: "Python"
+icon: "/images/skills/python/icon.svg"
+detail: "AI and backend services"
+proof: "The summarizer, the AI Resume ATS and other model work."
+lines:
+  - "ai"
+order: 30

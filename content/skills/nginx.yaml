@@ -1,0 +1,7 @@
+name: "Nginx"
+icon: "/images/skills/nginx/icon.svg"
+detail: "Web server and reverse proxy"
+proof: "Safe Nginx configuration for production releases at PropMv."
+lines:
+  - "devops-and-cloud"
+order: 40

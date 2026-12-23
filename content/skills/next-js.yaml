@@ -1,0 +1,7 @@
+name: "Next.js"
+icon: "/images/skills/next-js/icon.svg"
+detail: "Full-stack React"
+proof: "SaaS features at The Frick, plus LinkUp, DevForge, AIChat and this website."
+lines:
+  - "frontend"
+order: 40
