@@ -105,7 +105,7 @@ export function Pipeline({ data, children }: { data: Data; children: ReactNode }
                 const state = back && i === last ? 'done' : failed && i === s.at ? 'failed' : s.phase === 'running' && i === s.at ? 'now' : i <= s.at ? 'done' : 'todo';
                 return (
                   <li key={i} data-state={state}>
-                    <span className="node"><Icon size={32} weight="bold" aria-hidden /></span>
+                    <span className="node"><Icon size={27} weight="bold" aria-hidden /></span>
                     <span className="node-name">{stage.name}</span>
                     {i === last && <span className="tag">Release {s.live}</span>}
                   </li>
