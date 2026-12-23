@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Certificate, Code, Play } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRight, Briefcase, Certificate, Code, Play } from '@phosphor-icons/react/dist/ssr';
 import { Fragment, type CSSProperties } from 'react';
 import type { Project, Site } from '@/lib/types';
 import { colour, MailButton, OfferGlyph, Route, SocialLinks, Stack } from './parts';
@@ -59,6 +59,7 @@ export function HomePage({ site }: { site: Site }) {
             <h1>{profile.headline.split(' ').map((w, i) => <Fragment key={i}>{' '}<span className="rise"><span style={{ '--i': i } as CSSProperties}>{w}</span></span></Fragment>)}</h1>
             <p className="hero-intro">{profile.intro}</p>
             <div className="actions"><MailButton email={profile.email} /><SocialLinks profile={profile} /></div>
+            {profile.experience && <p className="available years"><Briefcase size={20} weight="fill" aria-hidden />{profile.experience}</p>}
             {profile.availability && <p className="available"><span className="available-dot" aria-hidden="true" />{profile.availability}</p>}
           </div>
         </Pipeline>
@@ -89,6 +90,7 @@ export function HomePage({ site }: { site: Site }) {
           {more.length > 0 && (
             <>
               <h3 className="more-title">More projects</h3>
+              <p className="swipe-hint">Swipe to see all {more.length}</p>
               <ul className="more">
                 {more.map((p) => (
                   <li key={p.slug} id={p.slug} style={colour(p.line)}>
@@ -107,6 +109,7 @@ export function HomePage({ site }: { site: Site }) {
       <section className="band" id="experience">
         <div className="wrap">
           <h2>Experience</h2>
+          {profile.experience && <p className="lead">{profile.experience}.</p>}
           <ol className="jobs">
             <li className="jobs-head-tag" aria-hidden="true">HEAD</li>
             {jobs.map((j) => (

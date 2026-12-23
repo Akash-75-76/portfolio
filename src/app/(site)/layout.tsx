@@ -1,5 +1,6 @@
 import '../site.css';
 import '../scenes.css';
+import '../mobile.css';
 import { getSite } from '@/lib/content';
 import { siteUrl } from '@/lib/admin';
 import { Header, StatusBar } from '@/components/parts';

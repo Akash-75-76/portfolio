@@ -29,7 +29,7 @@ Open the admin panel, edit, and press **Save**. You do not need to touch the cod
 | Change the code file or pipeline in the hero | Release pipeline (top of page) |
 | Give a project a moving picture | Projects, open the project, **Moving picture** |
 | Change the resume | Profile and contact, **Resume (PDF)** |
-| Change headline, email or availability | Profile and contact |
+| Change headline, years of experience, email or availability | Profile and contact |
 
 Then put it online:
 

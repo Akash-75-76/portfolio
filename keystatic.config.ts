@@ -40,6 +40,7 @@ export default config({
         roleLine: fields.text({ label: 'What you do, in one line', description: 'Used in the browser tab, Google and link previews.' }),
         headline: fields.text({ label: 'Headline', description: 'The first sentence a recruiter reads.' }),
         intro: paragraph('Introduction'),
+        experience: fields.text({ label: 'Years of experience', description: 'Shown on the first screen and above your jobs. Leave empty to hide.' }),
         availability: fields.text({ label: 'Availability', description: 'Leave empty to hide once you have a job.' }),
         email: fields.text({ label: 'Email' }),
         github: fields.url({ label: 'GitHub link' }),

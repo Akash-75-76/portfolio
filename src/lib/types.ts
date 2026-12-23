@@ -14,7 +14,7 @@ export type Job = {
   line: Line; bullets: string[]; storyTitle: string; storyText: string; stack: Tech[];
 };
 export type Profile = {
-  name: string; roleLine: string; headline: string; intro: string; availability: string; email: string;
+  name: string; roleLine: string; headline: string; intro: string; experience: string; availability: string; email: string;
   github: string | null; linkedin: string | null; resume: string | null; contactTitle: string; contactText: string; seoDescription: string;
 };
 export type StageIcon = 'commit' | 'test' | 'build' | 'deploy' | 'check' | 'live';

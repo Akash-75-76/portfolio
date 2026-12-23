@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { Browser, Cloud, DownloadSimple, EnvelopeSimple, GitBranch, GithubLogo, LinkedinLogo, List, MagnifyingGlass, RocketLaunch, HardDrives, ShieldCheck, Sparkle } from '@phosphor-icons/react/dist/ssr';
+import { Browser, Cloud, DownloadSimple, EnvelopeSimple, GitBranch, GithubLogo, LinkedinLogo, MagnifyingGlass, RocketLaunch, HardDrives, ShieldCheck, Sparkle } from '@phosphor-icons/react/dist/ssr';
 import type { CSSProperties } from 'react';
+import { Menu } from './Menu';
 import type { Line, OfferIcon, Profile, Step, Tech } from '@/lib/types';
 
 export const colour = (line: Line) => ({ '--c': line.colour }) as CSSProperties;
@@ -42,10 +43,7 @@ export function Header({ profile }: { profile: Profile }) {
         <Link href="/" className="top-name">{profile.name}</Link>
         <nav className="top-nav" aria-label="Main"><Tabs /></nav>
         {profile.resume && <a className="btn btn-main btn-small" href={profile.resume} target="_blank" rel="noopener"><DownloadSimple size={18} weight="bold" aria-hidden />Resume</a>}
-        <details className="menu">
-          <summary aria-label="Menu"><List size={26} aria-hidden /></summary>
-          <nav aria-label="Main"><Tabs /></nav>
-        </details>
+        <Menu><Tabs /></Menu>
       </div>
     </header>
   );

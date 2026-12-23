@@ -19,7 +19,7 @@ export function Terminal({ site }: { site: Site }) {
   const mail = <a href={`mailto:${profile.email}`}>{profile.email}</a>;
   const answers: Record<string, () => ReactNode> = {
     help: () => list([['whoami', 'Who I am'], ['projects', 'What I have built'], ['experience', 'Where I have worked'], ['skills', 'What I work with'], ['certificates', 'What I have earned'], ['resume', 'Open my resume'], ['contact', 'How to reach me'], ['clear', 'Clean the screen']]),
-    whoami: () => <>{profile.name}. {profile.intro} {profile.availability}</>,
+    whoami: () => <>{profile.name}. {profile.intro} {profile.experience && `${profile.experience}.`} {profile.availability}</>,
     projects: () => list(projects.slice(0, 8).map((p) => [p.slug, p.featured ? <a href={`/work/${p.slug}`}>{p.title}</a> : p.title])),
     experience: () => list(jobs.map((j) => [`${j.start} to ${j.end === 'Present' ? 'now' : j.end}`, `${j.role}, ${j.company}`])),
     skills: () => list(lines.map((l) => [l.name, skills.filter((s) => s.lines.includes(l.slug)).map((s) => s.name).join(', ')])),
