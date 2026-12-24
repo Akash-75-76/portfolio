@@ -3,14 +3,19 @@ published: true
 featured: false
 order: 9
 line: "ai"
-summary: "A chat app where you pick the AI model. Replies stream in live, and conversations are saved."
+summary: "Ask several AI models the same question, compare the answers in tabs, and continue from the one you like. Every chat is stored as a tree."
 role: ""
 period: ""
-status: "Demo coming soon"
+status: ""
+demoUrl: "https://aichat-delta-virid.vercel.app"
+codeUrl: "https://github.com/Akash-75-76/aichat"
 stack:
   - "next-js"
   - "typescript"
+  - "postgresql"
   - "prisma"
+  - "clerk"
+  - "openrouter"
 coverAlt: ""
 picture: "none"
 routeTitle: ""

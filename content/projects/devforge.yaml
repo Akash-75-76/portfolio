@@ -3,15 +3,19 @@ published: true
 featured: false
 order: 5
 line: "ai"
-summary: "An AI development platform. Agents write code and run it in a safe sandbox, with long tasks handled as background jobs."
+summary: "Describe a small app and get a working one. AI writes it in React, a sandbox builds it and presses its buttons, and errors go back to the AI to be fixed."
 role: ""
 period: ""
-status: "Demo coming soon"
+status: ""
+demoUrl: "https://devforge-one-gamma.vercel.app"
+codeUrl: "https://github.com/Akash-75-76/devforge"
 stack:
   - "next-js"
   - "typescript"
-  - "prisma"
-  - "docker"
+  - "postgresql"
+  - "inngest"
+  - "llm-integration"
+  - "vercel-sandbox"
 coverAlt: ""
 picture: "none"
 routeTitle: ""

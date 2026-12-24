@@ -3,15 +3,19 @@ published: true
 featured: false
 order: 8
 line: "backend-and-data"
-summary: "A coding practice platform with roles, test cases, code execution through Judge0, and a history of every submission."
+summary: "Coding problems in JavaScript and Python, checked in a sandbox. The ones you solve come back for review after 1, 3, 7, 21 and 60 days."
 role: ""
 period: ""
-status: "Demo coming soon"
+status: ""
+demoUrl: "https://codearena-xi-eight.vercel.app"
+codeUrl: "https://github.com/Akash-75-76/codearena"
 stack:
   - "next-js"
   - "typescript"
+  - "postgresql"
   - "prisma"
-  - "docker"
+  - "clerk"
+  - "vercel-sandbox"
 coverAlt: ""
 picture: "none"
 routeTitle: ""
