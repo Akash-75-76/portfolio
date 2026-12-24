@@ -16,6 +16,7 @@ stack:
   - "prisma"
   - "clerk"
   - "openrouter"
+  - "vercel-ai-sdk"
 coverAlt: ""
 picture: "none"
 routeTitle: ""

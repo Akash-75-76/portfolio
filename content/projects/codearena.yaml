@@ -15,6 +15,7 @@ stack:
   - "postgresql"
   - "prisma"
   - "clerk"
+  - "quickjs"
   - "vercel-sandbox"
 cover: "/images/projects/codearena/cover.webp"
 coverAlt: "CodeArena with an accepted solution to a rate limiter problem"
