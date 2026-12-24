@@ -1,11 +1,11 @@
 title: "AIChat"
 published: true
 featured: false
-order: 9
+order: 7
 line: "ai"
 summary: "Ask several AI models the same question, compare the answers in tabs, and continue from the one you like. Every chat is stored as a tree."
-role: ""
-period: ""
+role: "Solo project, built with AI coding tools"
+period: "December 2026"
 status: ""
 demoUrl: "https://aichat-delta-virid.vercel.app"
 codeUrl: "https://github.com/Akash-75-76/aichat"

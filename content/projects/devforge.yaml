@@ -1,11 +1,11 @@
 title: "DevForge"
 published: true
-featured: false
-order: 5
+featured: true
+order: 3
 line: "ai"
 summary: "Describe a small app and get a working one. AI writes it in React, a sandbox builds it and presses its buttons, and errors go back to the AI to be fixed."
-role: ""
-period: ""
+role: "Solo project, built with AI coding tools"
+period: "December 2026"
 status: ""
 demoUrl: "https://devforge-one-gamma.vercel.app"
 codeUrl: "https://github.com/Akash-75-76/devforge"
@@ -16,14 +16,40 @@ stack:
   - "inngest"
   - "llm-integration"
   - "vercel-sandbox"
-coverAlt: ""
+cover: "/images/projects/devforge/cover.webp"
+coverAlt: "DevForge showing a finished bill-splitting app next to the request it was made from"
 picture: "none"
-routeTitle: ""
-route: []
-problem: ""
-built: []
-decisions: []
-hardTitle: ""
-hardText: ""
-next: ""
-gallery: []
+routeTitle: "From a request to a tested app"
+route:
+  - label: "Request"
+    detail: "You describe an app, or a change to one."
+  - label: "Write"
+    detail: "Gemini returns complete React files. Names and sizes are checked."
+  - label: "Build"
+    detail: "A new virtual machine builds the app, then loses its internet connection."
+  - label: "Try"
+    detail: "The app opens in a fake browser and its buttons are pressed."
+  - label: "Fix"
+    detail: "If it breaks, the exact error goes back to the AI, two times at most."
+  - label: "Show"
+    detail: "The finished version is saved and opens in a locked frame."
+problem: "AI can write an app in seconds, but the code often looks right and then crashes on the first click. The person who asked for it is left to find out why."
+built:
+  - "The loop that writes, tests and repairs an app, with every step as its own Inngest job."
+  - "A check script that finds build errors, crashes, empty pages and endless loops."
+  - "Versions with a view of the changed lines, so you can go back or continue from an older one."
+  - "Guest mode, accounts with Clerk, and daily limits that protect the free plans."
+  - "A download with everything needed to run the app on your own computer."
+decisions:
+  - choice: "Generated code never runs on my server"
+    why: "It runs in a virtual machine that is deleted after the test. In the browser it gets its own origin, so it can't read the site's cookies or use the network."
+  - choice: "Save the finished app, not the sandbox"
+    why: "A sandbox link stops working after a while. The built script is stored in Postgres, so the preview still opens later."
+  - choice: "Two AI models"
+    why: "The better model has few free requests a day. When it is used up or too slow, a lighter one takes over."
+hardTitle: "The AI was still thinking when the time ran out"
+hardText: "In the first build with the real AI, the better model thought for more than 100 seconds and hit the time limit, so the backup model finished the job. The logs showed that only the thinking was slow. With a lower thinking level, the code for the next change came back in under 30 seconds."
+next: "Checks that compare the app with the request. Today the test finds crashes, but it can't tell if a feature is missing."
+gallery:
+  - image: "/images/projects/devforge/gallery/0/image.webp"
+    caption: "The four steps of a build"

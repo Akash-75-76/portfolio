@@ -1,7 +1,7 @@
 title: "AI Attendance"
 published: true
 featured: false
-order: 10
+order: 13
 line: "ai"
 summary: "Marks attendance by face and voice, with QR codes to join a class and separate dashboards for students and teachers."
 role: ""

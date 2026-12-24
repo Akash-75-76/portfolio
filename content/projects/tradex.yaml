@@ -1,7 +1,7 @@
 title: "TradeX"
 published: true
 featured: false
-order: 13
+order: 15
 line: "backend-and-data"
 summary: "A practice version of a stock broker app: sign-up and login, holdings, positions and buy orders saved in MongoDB."
 role: ""

@@ -1,11 +1,11 @@
 title: "CodeArena"
 published: true
-featured: false
-order: 8
+featured: true
+order: 4
 line: "backend-and-data"
 summary: "Coding problems in JavaScript and Python, checked in a sandbox. The ones you solve come back for review after 1, 3, 7, 21 and 60 days."
-role: ""
-period: ""
+role: "Solo project, built with AI coding tools"
+period: "December 2026"
 status: ""
 demoUrl: "https://codearena-xi-eight.vercel.app"
 codeUrl: "https://github.com/Akash-75-76/codearena"
@@ -16,14 +16,40 @@ stack:
   - "prisma"
   - "clerk"
   - "vercel-sandbox"
-coverAlt: ""
+cover: "/images/projects/codearena/cover.webp"
+coverAlt: "CodeArena with an accepted solution to a rate limiter problem"
 picture: "none"
-routeTitle: ""
-route: []
-problem: ""
-built: []
-decisions: []
-hardTitle: ""
-hardText: ""
-next: ""
-gallery: []
+routeTitle: "What happens to your code"
+route:
+  - label: "Run"
+    detail: "The examples run in your own browser, so they cost nothing."
+  - label: "Submit"
+    detail: "The server adds hidden tests and starts a sandbox."
+  - label: "JavaScript"
+    detail: "Runs in QuickJS, a separate engine without network or files."
+  - label: "Python"
+    detail: "Runs in its own virtual machine without internet."
+  - label: "Compare"
+    detail: "The server compares the answers after the code has finished."
+  - label: "Review"
+    detail: "A solved problem comes back after 1, 3, 7, 21 and 60 days."
+problem: "Many people solve a coding problem once and have forgotten it by the interview. And a site that runs code from strangers must assume that some of it is hostile."
+built:
+  - "A judge for JavaScript and Python with time and memory limits, and clear feedback on the first failed test."
+  - "12 original problems with hidden tests, all checked by automated tests."
+  - "A review schedule that gives a problem back just before you forget it."
+  - "Guest mode: your work moves to your account when you sign in."
+  - "Limits for each person, each address and the whole site."
+decisions:
+  - choice: "The program never sees the expected answers"
+    why: "It gets only the inputs. Printing \"all tests passed\" doesn't help, because the server does the comparing."
+  - choice: "Run in the browser, judge on the server"
+    why: "People run code far more often than they submit it. Moving the runs to the browser keeps the site free."
+  - choice: "Count shared limits inside the database"
+    why: "One statement checks and counts at the same time, so two servers can't both take the last free run."
+hardTitle: "The free code runner wasn't free any more"
+hardText: "The first version sent Python to Judge0. Before launch, its free plan had become pay-per-use. The judge sits behind one function, so Python moved to Vercel Sandbox without changes to the pages, the database or the JavaScript judge."
+next: "C++ and Java, and a page for adding problems without changing the code."
+gallery:
+  - image: "/images/projects/codearena/gallery/0/image.webp"
+    caption: "The problem list, with one mark for each test you passed"

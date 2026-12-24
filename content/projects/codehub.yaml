@@ -1,7 +1,7 @@
 title: "CodeHub"
 published: true
 featured: true
-order: 3
+order: 6
 line: "devops-and-cloud"
 summary: "A small version of GitHub: repositories and issues on the web, plus version-control commands that store every commit in AWS S3."
 role: "Solo project"
