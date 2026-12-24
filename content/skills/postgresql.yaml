@@ -1,7 +1,7 @@
 name: "PostgreSQL"
 icon: "/images/skills/postgresql/icon.svg"
 detail: "SQL database"
-proof: "Used behind REST APIs at The Frick."
+proof: "Used behind REST APIs at The Frick, and in DevForge, CodeArena and AIChat."
 lines:
   - "backend-and-data"
 group: "Backend"

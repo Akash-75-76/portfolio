@@ -1,7 +1,7 @@
 title: "AIChat"
 published: true
-featured: false
-order: 7
+featured: true
+order: 5
 line: "ai"
 summary: "Ask several AI models the same question, compare the answers in tabs, and continue from the one you like. Every chat is stored as a tree."
 role: "Solo project, built with AI coding tools"
@@ -17,14 +17,38 @@ stack:
   - "clerk"
   - "openrouter"
   - "vercel-ai-sdk"
-coverAlt: ""
+cover: "/images/projects/aichat/cover.webp"
+coverAlt: "AIChat with one question and the answers of two AI models in tabs"
 picture: "none"
-routeTitle: ""
-route: []
-problem: ""
-built: []
-decisions: []
-hardTitle: ""
-hardText: ""
-next: ""
+routeTitle: "From a question to several answers"
+route:
+  - label: "Ask"
+    detail: "You write a question and pick a model."
+  - label: "Check"
+    detail: "The server checks who owns the chat, the model name and the daily limit."
+  - label: "Context"
+    detail: "Only the messages on the open path go to the model, not the whole tree."
+  - label: "Stream"
+    detail: "The answer appears while it is written. Stop also ends the request to the model."
+  - label: "Save"
+    detail: "The answer becomes a new branch under your question."
+  - label: "Compare"
+    detail: "Another model answers the same question in its own tab."
+problem: "AI models give different answers to the same question. Comparing them usually means copying the question between websites and losing track of the chat."
+built:
+  - "Chats stored as a tree in PostgreSQL, so a question can have several answers and edits."
+  - "Answers that stream in word by word, with a Stop button that keeps the text so far."
+  - "A list of free models that refreshes itself every hour."
+  - "Guest mode with Clerk accounts, where a guest's chats move to the account."
+  - "Daily limits for guests, members and the whole site."
+decisions:
+  - choice: "A tree instead of a list"
+    why: "Every message knows its parent. A second model or an edited question adds a branch and never overwrites anything."
+  - choice: "Count requests inside the database"
+    why: "One free AI account is shared by everybody. One statement checks and counts at once, so two requests can't both take the last free place."
+  - choice: "Never trust what a model writes"
+    why: "HTML in an answer stays text and pictures aren't loaded, so an answer can't run code on the page."
+hardTitle: "Some free models never answer"
+hardText: "A few free models accepted the question and then stayed silent, and the page waited with them. Now a model has 30 seconds for its first word. After that the request is cancelled, and you can ask another model with one click."
+next: "Search inside old chats, and file uploads."
 gallery: []

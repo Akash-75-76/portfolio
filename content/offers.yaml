@@ -17,6 +17,6 @@ items:
     icon: "search"
   - title: "Add AI where it helps"
     text: "Model APIs in Python, chat with streaming replies, and apps that call LLMs."
-    proof: "I fine-tuned a T5 model for summaries and put it behind a FastAPI service."
+    proof: "DevForge turns a request into a working React app and tests it before you see it. You can try it live."
     line: "ai"
     icon: "spark"

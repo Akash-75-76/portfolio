@@ -1,7 +1,7 @@
 title: "LinkUp"
 published: true
-featured: true
-order: 5
+featured: false
+order: 7
 line: "backend-and-data"
 summary: "A professional networking app with profiles, posts, connection requests and live chat."
 role: "Solo project"
