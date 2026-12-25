@@ -7,6 +7,7 @@ summary: "Turns a long chat into a few lines with a T5 model I fine-tuned on 4,0
 role: "Solo project, built with AI coding tools"
 period: "December 2026"
 status: ""
+demoUrl: "https://chatbrief-two.vercel.app"
 codeUrl: "https://github.com/Akash-75-76/Text-Summerizer"
 stack:
   - "python"

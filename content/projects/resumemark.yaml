@@ -7,6 +7,7 @@ summary: "Marks a job post line by line with proof from your resume, and shows w
 role: "Solo project, built with AI coding tools"
 period: "December 2026"
 status: ""
+demoUrl: "https://resumemark.vercel.app"
 codeUrl: "https://github.com/Akash-75-76/resumemark"
 stack:
   - "python"
