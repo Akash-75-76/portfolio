@@ -3,13 +3,16 @@ published: true
 featured: false
 order: 8
 line: "backend-and-data"
-summary: "My final-year team project: college timetables generated automatically, with attendance from a class photo as the next part. One React codebase for the website and, through Capacitor, the Android app."
+summary: "My final-year team project. It builds a college timetable from the rooms, teachers and rules, then checks it again for clashes. It also handles attendance: students join a subject by QR code and teachers mark the class. The website and the Android app share one React codebase."
 role: ""
 period: ""
 status: "In progress"
+demoUrl: "https://guru-grid.vercel.app"
 stack:
   - "react"
   - "python"
+  - "fastapi"
+  - "postgresql"
   - "capacitor"
 coverAlt: ""
 picture: "none"

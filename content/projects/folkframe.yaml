@@ -1,0 +1,27 @@
+title: "FolkFrame"
+published: true
+featured: false
+order: 13
+line: "ai"
+summary: "Repaints a photo in Warli, Madhubani and other Indian styles, and can mix two styles. A pre-trained style transfer model runs inside your browser."
+role: "Solo project, built with AI coding tools"
+period: "December 2026"
+status: ""
+demoUrl: "https://folkframe.vercel.app"
+codeUrl: "https://github.com/Akash-75-76/folkframe"
+stack:
+  - "typescript"
+  - "next-js"
+  - "pytorch"
+  - "onnx-runtime"
+coverAlt: ""
+picture: "none"
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

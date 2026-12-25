@@ -1,0 +1,27 @@
+title: "ChatBrief"
+published: true
+featured: false
+order: 10
+line: "ai"
+summary: "Turns a long chat into a few lines with a T5 model I fine-tuned on 4,000 conversations. On 200 unseen chats, ROUGE-1 went from 26 to 43. It runs in 8 bits, without PyTorch on the server."
+role: "Solo project, built with AI coding tools"
+period: "December 2026"
+status: ""
+codeUrl: "https://github.com/Akash-75-76/Text-Summerizer"
+stack:
+  - "python"
+  - "fastapi"
+  - "t5"
+  - "hugging-face"
+  - "onnx-runtime"
+coverAlt: ""
+picture: "none"
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

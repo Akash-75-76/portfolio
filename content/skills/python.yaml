@@ -1,7 +1,7 @@
 name: "Python"
 icon: "/images/skills/python/icon.svg"
 detail: "AI and backend services"
-proof: "The summarizer, the AI Resume ATS and other model work."
+proof: "ChatBrief, ResumeMark and other model work."
 lines:
   - "ai"
 group: "AI"

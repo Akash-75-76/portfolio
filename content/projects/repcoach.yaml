@@ -1,0 +1,27 @@
+title: "RepCoach"
+published: true
+featured: false
+order: 12
+line: "ai"
+summary: "Counts your reps with the camera and tells you, out loud, what to fix. Pose tracking runs in the browser, so the video never leaves your device. Try the demo without a camera."
+role: "Solo project, built with AI coding tools"
+period: "December 2026"
+status: ""
+demoUrl: "https://repcoach-rho.vercel.app"
+codeUrl: "https://github.com/Akash-75-76/repcoach"
+stack:
+  - "typescript"
+  - "next-js"
+  - "mediapipe"
+  - "text-to-speech"
+coverAlt: ""
+picture: "none"
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

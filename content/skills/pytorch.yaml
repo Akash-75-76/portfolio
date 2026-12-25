@@ -1,7 +1,7 @@
 name: "PyTorch"
 icon: "/images/skills/pytorch/icon.svg"
-detail: "Runs the models"
-proof: "Runs the T5 model in the summarizer."
+detail: "Training and converting models"
+proof: "Fine-tuned the T5 model in ChatBrief, and converted models to run without PyTorch."
 lines:
   - "ai"
 group: "AI"

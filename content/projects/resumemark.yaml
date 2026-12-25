@@ -1,0 +1,27 @@
+title: "ResumeMark"
+published: true
+featured: false
+order: 11
+line: "ai"
+summary: "Marks a job post line by line with proof from your resume, and shows what is missing. It compares meaning with a small BERT-style model."
+role: "Solo project, built with AI coding tools"
+period: "December 2026"
+status: ""
+codeUrl: "https://github.com/Akash-75-76/resumemark"
+stack:
+  - "python"
+  - "fastapi"
+  - "bert"
+  - "nlp"
+  - "onnx-runtime"
+coverAlt: ""
+picture: "none"
+routeTitle: ""
+route: []
+problem: ""
+built: []
+decisions: []
+hardTitle: ""
+hardText: ""
+next: ""
+gallery: []

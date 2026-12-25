@@ -1,7 +1,7 @@
 name: "FastAPI"
 icon: "/images/skills/fastapi/icon.svg"
 detail: "Python APIs"
-proof: "Serves the T5 summarizer and the AI Resume ATS."
+proof: "Serves ChatBrief and ResumeMark, and the GuruGrid API."
 lines:
   - "backend-and-data"
   - "ai"
